@@ -1,8 +1,39 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Section from '../components/layout/Section'
 import { services } from '../data/services'
 import helmetImg from '../assets/hero/helmet.webp'
 import butterflyImg from '../assets/hero/butterfly.webp'
+
+function ServicePrice({ price, priceUsd }) {
+  const [showUsd, setShowUsd] = useState(false)
+
+  return (
+    <p className="mt-3 text-center text-[clamp(2rem,3.4vw,3.25rem)] leading-none font-bold tracking-tight whitespace-nowrap md:text-[clamp(2.5rem,4.5vw,3.75rem)] lg:text-[clamp(2rem,3.4vw,3.25rem)]">
+      <button
+        type="button"
+        aria-pressed={showUsd}
+        onClick={() => setShowUsd((value) => !value)}
+        className="group relative inline-grid cursor-pointer touch-manipulation appearance-none select-none overflow-hidden border-0 bg-transparent p-0 text-inherit align-baseline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      >
+        <span
+          className={`col-start-1 row-start-1 transition-all duration-300 ease-out group-hover:-translate-y-full group-hover:opacity-0 ${
+            showUsd ? '-translate-y-full opacity-0' : ''
+          }`}
+        >
+          {price}
+        </span>
+        <span
+          className={`col-start-1 row-start-1 text-accent transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 ${
+            showUsd ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
+          }`}
+        >
+          {priceUsd}
+        </span>
+      </button>
+    </p>
+  )
+}
 
 export default function Services() {
   const { t } = useTranslation()
@@ -63,19 +94,7 @@ export default function Services() {
                     ))}
                   </h3>
 
-                  <p className="mt-3 text-center text-[clamp(2rem,3.4vw,3.25rem)] leading-none font-bold tracking-tight whitespace-nowrap md:text-[clamp(2.5rem,4.5vw,3.75rem)] lg:text-[clamp(2rem,3.4vw,3.25rem)]">
-                    <span
-                      tabIndex={0}
-                      className="group relative inline-grid cursor-help overflow-hidden align-baseline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                    >
-                      <span className="col-start-1 row-start-1 transition-all duration-300 ease-out group-hover:-translate-y-full group-hover:opacity-0 group-focus-visible:-translate-y-full group-focus-visible:opacity-0">
-                        {price}
-                      </span>
-                      <span className="col-start-1 row-start-1 translate-y-full text-accent opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                        {priceUsd}
-                      </span>
-                    </span>
-                  </p>
+                  <ServicePrice price={price} priceUsd={priceUsd} />
 
                   <p
                     className={`mt-4 text-center text-[clamp(0.875rem,1.05vw,1rem)] leading-relaxed text-balance italic md:text-base lg:text-[clamp(0.875rem,1.05vw,1rem)] ${
